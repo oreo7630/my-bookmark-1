@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 프로젝트 마스터 | 북마크 대시보드</title>
+  <meta name="description" content="AI 프로젝트 마스터 수업용 북마크 대시보드" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <h1 class="logo">🚀 AI 프로젝트 마스터</h1>
+      <p class="subtitle">수업에서 사용하는 사이트를 한 곳에 모았습니다</p>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs" role="tablist" aria-label="카테고리">
+    <div class="container tabs-inner">
+      <button class="tab is-active" data-category="all" role="tab" aria-selected="true">전체</button>
+      <button class="tab" data-category="genai" role="tab" aria-selected="false">🤖 생성형 AI</button>
+      <button class="tab" data-category="tools" role="tab" aria-selected="false">💻 실습 도구</button>
+      <button class="tab" data-category="design" role="tab" aria-selected="false">🎨 UX/UI 디자인</button>
+      <button class="tab" data-category="class" role="tab" aria-selected="false">📚 수업 자료</button>
+      <button class="tab" data-category="info" role="tab" aria-selected="false">📊 정보/유틸리티</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="toolbar">
+      <div class="search-box">
+        <span class="search-icon">🔎</span>
+        <input type="search" id="searchInput" placeholder="사이트 이름이나 설명을 검색하세요" aria-label="사이트 검색" />
+      </div>
+      <button id="addBtn" class="add-btn">＋ 사이트 추가</button>
+    </div>
+
+    <!-- 사이트 추가 모달 -->
+    <div class="modal-overlay" id="modalOverlay" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <h2 id="modalTitle" class="modal-title">새 사이트 추가</h2>
+        <form id="addForm">
+          <label class="field">
+            <span>이름 *</span>
+            <input type="text" id="siteTitle" required maxlength="30" placeholder="예: 노션" />
+          </label>
+          <label class="field">
+            <span>한 줄 설명</span>
+            <input type="text" id="siteDesc" maxlength="60" placeholder="예: 수업 노션 페이지" />
+          </label>
+          <label class="field">
+            <span>URL *</span>
+            <input type="url" id="siteUrl" required placeholder="https://example.com" />
+          </label>
+          <label class="field">
+            <span>카테고리 *</span>
+            <select id="siteCategory">
+              <option value="genai">🤖 생성형 AI 서비스</option>
+              <option value="tools">💻 실습 도구</option>
+              <option value="design">🎨 UX/UI 디자인</option>
+              <option value="class">📚 수업 자료</option>
+              <option value="info">📊 정보/유틸리티</option>
+            </select>
+          </label>
+          <p class="form-error" id="formError" hidden>이미 등록된 URL입니다.</p>
+          <div class="modal-actions">
+            <button type="button" class="btn-cancel" id="cancelBtn">취소</button>
+            <button type="submit" class="btn-submit">추가</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <section class="grid" id="grid" aria-label="사이트 목록">
+      <!-- 카드는 script.js에서 렌더링 -->
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span class="footer-text">© 2026 AI 프로젝트 마스터</span>
+      <div class="footer-actions">
+        <button id="themeToggle" class="icon-btn" title="다크모드 전환" aria-label="다크모드 전환">🌙</button>
+        <button id="scrollTopBtn" class="icon-btn" title="맨 위로 가기" aria-label="맨 위로 가기">↑</button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

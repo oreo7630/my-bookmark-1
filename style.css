@@ -1,0 +1,406 @@
+/* ===== 기본 토큰 ===== */
+:root {
+  --primary: #4f46e5;          /* 포인트 컬러 (인디고) */
+  --primary-soft: #eef2ff;
+  --bg: #ffffff;
+  --text: #1f2937;
+  --text-sub: #6b7280;
+  --card-border: #e5e7eb;
+  --shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+  --shadow-hover: 0 10px 24px rgba(79, 70, 229, 0.16);
+}
+
+html[data-theme="dark"] {
+  --primary: #818cf8;
+  --primary-soft: #272b47;
+  --bg: #12141c;
+  --text: #e5e7eb;
+  --text-sub: #9ca3af;
+  --card-border: #2a2e3a;
+  --shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  --shadow-hover: 0 10px 24px rgba(0, 0, 0, 0.5);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Pretendard", "Malgun Gothic", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.3s, color 0.3s;
+}
+
+.container {
+  width: min(1120px, 100% - 2rem);
+  margin-inline: auto;
+}
+
+/* ===== 헤더 ===== */
+.header {
+  padding: 2.2rem 0 1.4rem;
+  text-align: center;
+}
+
+.logo {
+  margin: 0;
+  font-size: 1.7rem;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  margin: 0.4rem 0 0;
+  color: var(--text-sub);
+  font-size: 0.95rem;
+}
+
+/* ===== 상단 탭 ===== */
+.tabs {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bg);
+  border-bottom: 1px solid var(--card-border);
+  transition: background 0.3s;
+}
+
+.tabs-inner {
+  display: flex;
+  gap: 0.4rem;
+  overflow-x: auto;
+  padding: 0.6rem 0;
+  scrollbar-width: none;
+}
+.tabs-inner::-webkit-scrollbar { display: none; }
+
+.tab {
+  flex-shrink: 0;
+  border: 1px solid var(--card-border);
+  background: transparent;
+  color: var(--text-sub);
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tab:hover { border-color: var(--primary); color: var(--primary); }
+
+.tab.is-active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+/* ===== 카드 그리드 ===== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* PC 4열 */
+  gap: 1rem;
+  padding: 1.6rem 0 3rem;
+}
+
+@media (max-width: 900px) {
+  .grid { grid-template-columns: repeat(2, 1fr); } /* 태블릿 2열 */
+}
+
+@media (max-width: 560px) {
+  .grid { grid-template-columns: 1fr; } /* 모바일 1열 */
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 1.1rem 1.2rem;
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  background: var(--bg);
+  box-shadow: var(--shadow);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--primary);
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.card-icon { font-size: 1.4rem; }
+
+.card-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.card-desc {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--text-sub);
+  flex-grow: 1;
+}
+
+.card-host {
+  font-size: 0.75rem;
+  color: var(--primary);
+  font-weight: 600;
+  word-break: break-all;
+}
+
+.badge-pending {
+  display: inline-block;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background: #fef3c7;
+  color: #92400e;
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+html[data-theme="dark"] .badge-pending {
+  background: #4a3a12;
+  color: #fcd34d;
+}
+
+.card.is-pending { cursor: not-allowed; opacity: 0.85; }
+.card.is-pending:hover { transform: none; box-shadow: var(--shadow); }
+
+/* ===== 검색창 + 추가 버튼 ===== */
+.toolbar {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  margin-top: 1.4rem;
+}
+
+.search-box {
+  position: relative;
+  flex: 1;
+}
+
+.search-icon {
+  position: absolute;
+  left: 0.9rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.9rem;
+  pointer-events: none;
+}
+
+#searchInput {
+  width: 100%;
+  padding: 0.7rem 1rem 0.7rem 2.5rem;
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.9rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#searchInput:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+.add-btn {
+  flex-shrink: 0;
+  padding: 0.7rem 1.1rem;
+  border: none;
+  border-radius: 12px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.add-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+
+/* ===== 모달 ===== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.modal-overlay[hidden] { display: none; }
+
+.modal {
+  width: min(420px, 100%);
+  background: var(--bg);
+  border-radius: 16px;
+  padding: 1.6rem;
+  box-shadow: var(--shadow-hover);
+}
+
+.modal-title {
+  margin: 0 0 1.1rem;
+  font-size: 1.15rem;
+}
+
+.field {
+  display: block;
+  margin-bottom: 0.85rem;
+}
+
+.field span {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-sub);
+}
+
+.field input,
+.field select {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.9rem;
+}
+
+.field input:focus,
+.field select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+.form-error {
+  margin: 0 0 0.6rem;
+  font-size: 0.8rem;
+  color: #dc2626;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 1.1rem;
+}
+
+.btn-cancel,
+.btn-submit {
+  padding: 0.6rem 1.2rem;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.btn-cancel {
+  border: 1px solid var(--card-border);
+  background: transparent;
+  color: var(--text-sub);
+}
+
+.btn-submit {
+  border: none;
+  background: var(--primary);
+  color: #fff;
+}
+
+.btn-cancel:hover,
+.btn-submit:hover { opacity: 0.85; }
+
+/* ===== 카드 래퍼 + 삭제 버튼 ===== */
+.card-wrap { position: relative; }
+
+.card-delete {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: 50%;
+  background: #ef4444;
+  color: #fff;
+  font-size: 0.75rem;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.2s, transform 0.2s;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.card-wrap:hover .card-delete { opacity: 1; }
+.card-delete:hover { transform: scale(1.1); }
+
+/* ===== 빈 결과 안내 ===== */
+.empty-msg {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--text-sub);
+  padding: 3rem 0;
+}
+
+/* ===== 하단 ===== */
+.footer {
+  border-top: 1px solid var(--card-border);
+  padding: 1rem 0;
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.footer-text { font-size: 0.8rem; color: var(--text-sub); }
+
+.footer-actions { display: flex; gap: 0.5rem; }
+
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--card-border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.icon-btn:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+#scrollTopBtn {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+#scrollTopBtn.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
